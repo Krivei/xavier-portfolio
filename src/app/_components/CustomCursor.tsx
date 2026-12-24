@@ -46,10 +46,6 @@ export default function CustomCursor() {
     audio.volume = 0.85;
     audio.load();
     genjutsuAudioRef.current = audio;
-
-    // Preload Sharingan SVG so it renders instantly on first climax
-    const preloadImg = new window.Image();
-    preloadImg.src = "/sharingan_triple.svg";
   }, []);
 
   // Apply GPU-accelerated blur to #app-content based on stage

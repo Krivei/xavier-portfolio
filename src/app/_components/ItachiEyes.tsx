@@ -26,6 +26,7 @@ function AnimeEye({
   const irisGlowId = `anime-iris-glow-${side}`;
 
   const lineColor = isDarkBg ? "#e4e4e7" : "#0a0a0a";
+  const irisGradId = `sharingan-triple-grad-${side}`;
 
   // Taller outer half (30,42 -> 64,90) tapering into narrower inner corner (214,84)
   const scleraD =
@@ -51,6 +52,13 @@ function AnimeEye({
           <stop offset="42%" stopColor="#f8f8f8" />
           <stop offset="100%" stopColor="#ffffff" />
         </linearGradient>
+
+        {/* Exact radial gradient from sharingan_triple.svg */}
+        <radialGradient id={irisGradId}>
+          <stop offset="0" stopColor="#660000" />
+          <stop offset="0.6" stopColor="#c30000" />
+          <stop offset="1" stopColor="#a00000" />
+        </radialGradient>
 
         {/* Subtle crimson glow filter around the Sharingan iris */}
         <filter id={irisGlowId} x="-35%" y="-35%" width="170%" height="170%">
@@ -91,13 +99,36 @@ function AnimeEye({
         <g filter={`url(#${irisGlowId})`}>
           <g transform="translate(120 65)">
             <g className="mangekyo-spin">
-              <image
-                href="/sharingan_triple.svg"
-                x="-37"
-                y="-37"
-                width="74"
-                height="74"
-              />
+              {/* Exact inline geometry from sharingan_triple.svg (scaled 300 -> 74) */}
+              <g transform="scale(0.2467) translate(-150 -150)">
+                <circle
+                  cx="150"
+                  cy="150"
+                  r="145"
+                  fill={`url(#${irisGradId})`}
+                  stroke="#000"
+                  strokeWidth="10"
+                />
+                <circle
+                  cx="150"
+                  cy="150"
+                  r="90"
+                  fill="none"
+                  stroke="#000000"
+                  strokeWidth="4"
+                  strokeOpacity="0.3"
+                />
+                {[0, 120, -120].map((angle) => (
+                  <g key={angle} transform={`rotate(${angle} 150 150)`}>
+                    <circle cx="60" cy="150" r="20" fill="#000" />
+                    <path
+                      fill="#000"
+                      d="M 60,170 59.4,152.9 C 43.9,152.9 28.7,154.1 18.8,133.3 22.4,156 32.8,170 60,170 z"
+                    />
+                  </g>
+                ))}
+                <circle cx="150" cy="150" r="25" fill="#000" />
+              </g>
             </g>
           </g>
         </g>
