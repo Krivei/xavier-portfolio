@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { ChevronLeft, ChevronRight, X, Maximize2 } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { ProjectImage } from "@/lib/projects";
 
 interface ProjectCarouselProps {
@@ -15,7 +15,6 @@ export default function ProjectCarousel({
   title,
 }: ProjectCarouselProps) {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [lightboxOpen, setLightboxOpen] = useState(false);
 
   if (!images || images.length === 0) return null;
 
@@ -41,16 +40,6 @@ export default function ProjectCarousel({
 
         {/* Subtle gradient at bottom for caption */}
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/75 via-black/25 to-transparent" />
-
-        {/* Fullscreen trigger */}
-        <button
-          type="button"
-          onClick={() => setLightboxOpen(true)}
-          aria-label="Expand image"
-          className="absolute top-4 right-4 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-black/55 text-white backdrop-blur-md opacity-90 hover:bg-[#f4f4f0] hover:text-[#09090b] transition-all cursor-pointer"
-        >
-          <Maximize2 size={16} />
-        </button>
 
         {/* Arrows */}
         {hasMultiple && (
@@ -113,38 +102,6 @@ export default function ProjectCarousel({
               </button>
             );
           })}
-        </div>
-      )}
-
-      {/* Lightbox Modal */}
-      {lightboxOpen && (
-        <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/92 backdrop-blur-md p-4 sm:p-8"
-          onClick={() => setLightboxOpen(false)}
-          role="dialog"
-          aria-modal="true"
-        >
-          <button
-            type="button"
-            onClick={() => setLightboxOpen(false)}
-            aria-label="Close fullscreen preview"
-            className="absolute top-5 right-5 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white hover:bg-white hover:text-black transition-colors cursor-pointer"
-          >
-            <X size={20} />
-          </button>
-
-          <div
-            className="relative w-full max-w-5xl aspect-[16/10]"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <Image
-              src={activeImage.url}
-              alt={activeImage.alt || title}
-              fill
-              sizes="100vw"
-              className="object-contain rounded-xl"
-            />
-          </div>
         </div>
       )}
     </div>
