@@ -1,98 +1,97 @@
 "use client";
 
-import { useRef, useState, Suspense } from "react";
-import { useSearchParams } from 'next/navigation';
-import NavBar from './_components/NavBar';
-import LandingPage from './_components/LandingPage';
-import Projects from './_components/Project';
-import Tech from './_components/Tech';
-import {Analytics} from '@vercel/analytics/next';
+import { useEffect, useState, Suspense } from "react";
+import { useSearchParams } from "next/navigation";
+import { Analytics } from "@vercel/analytics/next";
+import NavBar from "./_components/NavBar";
+import LandingPage from "./_components/LandingPage";
+import Projects from "./_components/Project";
+import Tech from "./_components/Tech";
+import AboutFooter from "./_components/AboutFooter";
+
+const SECTIONS = [
+  { id: "home", label: "Home" },
+  { id: "projects", label: "Projects" },
+  { id: "tech", label: "Skills" },
+  { id: "about", label: "About" },
+];
 
 function HomeContent() {
-  const SECTIONS = [
-    { id: 'landing', label: 'Home', Component: LandingPage },
-    { id: 'projects', label: 'Projects', Component: Projects },
-    { id: 'tech', label: 'Skills', Component: Tech },
-  ];
-
   const searchParams = useSearchParams();
-  
+  const [activeId, setActiveId] = useState("home");
 
-  const [activeIndex, setActiveIndex] = useState(() => {
-    const section = searchParams.get('section');
-    if (section === 'projects') return 1;
-    if (section === 'tech') return 2;
-    return 0; 
-  });
-
-  const isAnimating = useRef(false);
-  const touchStart = useRef<number | null>(null);
-
-  const changeSection = (index: number) => {
-    if (isAnimating.current) return;
-    isAnimating.current = true;
-    setActiveIndex(index);
-    setTimeout(() => { isAnimating.current = false; }, 1000); 
-  };
-
-  const handleWheel = (e: React.WheelEvent) => {
-    if (e.deltaY > 30 && activeIndex < SECTIONS.length - 1) changeSection(activeIndex + 1);
-    else if (e.deltaY < -30 && activeIndex > 0) changeSection(activeIndex - 1);
-  };
-
-  const handleTouchStart = (e: React.TouchEvent) => {
-    touchStart.current = e.targetTouches[0].clientY;
-  };
-
-  const handleTouchEnd = (e: React.TouchEvent) => {
-    if (touchStart.current === null) return;
-    const touchEnd = e.changedTouches[0].clientY;
-    const distance = touchStart.current - touchEnd;
-    const threshold = 50; 
-
-    if (distance > threshold) {
-      changeSection((activeIndex + 1) % SECTIONS.length);
-    } else if (distance < -threshold) {
-      changeSection((activeIndex - 1 + SECTIONS.length) % SECTIONS.length);
+  const scrollToSection = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+      setActiveId(id);
     }
-    touchStart.current = null;
   };
+
+  useEffect(() => {
+    const section = searchParams.get("section");
+    if (section && SECTIONS.some((s) => s.id === section)) {
+      const timer = setTimeout(() => {
+        scrollToSection(section);
+      }, 120);
+      return () => clearTimeout(timer);
+    }
+  }, [searchParams]);
+
+  useEffect(() => {
+    const observers: IntersectionObserver[] = [];
+
+    SECTIONS.forEach(({ id }) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              setActiveId(id);
+            }
+          });
+        },
+        {
+          rootMargin: "-35% 0px -45% 0px",
+          threshold: 0,
+        }
+      );
+
+      observer.observe(el);
+      observers.push(observer);
+    });
+
+    return () => {
+      observers.forEach((obs) => obs.disconnect());
+    };
+  }, []);
 
   return (
-    <main 
-      onWheel={handleWheel} 
-      onTouchStart={handleTouchStart}
-      onTouchEnd={handleTouchEnd} 
-      className="h-screen w-screen overflow-hidden overscroll-none touch-none bg-black text-white relative"
-    >
+    <div className="min-h-screen w-full bg-background text-foreground">
       <NavBar
-        sections={SECTIONS} 
-        activeIndex={activeIndex} 
-        scrollTo={changeSection} 
+        sections={SECTIONS}
+        activeId={activeId}
+        onNavigate={scrollToSection}
       />
 
-      <div className="relative w-full h-full">
-        {SECTIONS.map(({ Component, id }, index) => (
-          <div
-            key={id}
-            className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
-              activeIndex === index ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
-            }`}
-          >
-            <Component />
-          </div>
-        ))}
-      </div>
-    </main>
+      <main>
+        <LandingPage onExploreProjects={() => scrollToSection("projects")} />
+        <Projects />
+        <Tech />
+      </main>
+
+      <AboutFooter />
+    </div>
   );
 }
 
 export default function HomePage() {
   return (
-    <Suspense fallback={<div className="h-screen w-screen bg-black" />}>
+    <Suspense fallback={<div className="min-h-screen w-full bg-background" />}>
       <HomeContent />
       <Analytics />
     </Suspense>
-    
   );
 }

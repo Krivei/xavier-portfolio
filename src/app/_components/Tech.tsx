@@ -1,128 +1,160 @@
-import { Icon } from '@iconify/react';
+"use client";
 
-export default function Tech(){
-    return <div id="tech" className="w-screen h-screen bg-black px-3 flex flex-col items-center">
-        <div className="w-full h-[8%] flex items-center justify-center lg:mt-5">
-            <h1 className="font-handwriting lg:text-5xl text-3xl">Tech Stacks</h1>
-        </div>
-            <div className="w-full lg:w-[80%] lg:h-[90%] flex flex-col gap-1 border-white">
-                <div className="w-full flex flex-col lg:h-[70%] lg:grid lg:grid-cols-2 gap-1 lg:px-10 lg:py-5">
-                <div id="frontend" className="border-solid border-2 border-white p-1 lg:p-3 rounded-xl flex flex-col gap-1">
-                    <p className="font-handwriting text-center">Frontend Development</p>
-                    <div className='grid grid-cols-3 h-full'>
-                        <div  className='flex flex-col justify-center items-center'>
-                            <Icon className='text-white' icon="flowbite:html-solid" width="35" height="35"></Icon>
-                            <p className='font-handwriting text-center'>HTML</p>
-                        </div>
-                        <div className='flex flex-col justify-center items-center'>
-                            <Icon className='text-white' icon="flowbite:css-solid" width="35" height="35"></Icon>
-                            <p className='font-handwriting text-center'>CSS</p>
-                        </div>
-                        <div  className='flex flex-col justify-center items-center'>
-                            <Icon className='text-white' icon="mdi:react" width="35" height="35"></Icon>
-                            <p className='font-handwriting text-center'>React.Js</p>
-                        </div>
-                        <div  className='flex flex-col justify-center items-center'>
-                            <Icon className='text-white' icon="mdi:vuejs" width="35" height="35"></Icon>
-                            <p className='font-handwriting text-center'>Vue.Js</p>
-                        </div>
-                        <div  className='flex flex-col justify-center items-center'>
-                            <Icon className='text-white' icon="ri:nextjs-fill" width="35" height="35"></Icon>
-                            <p className='font-handwriting text-center'>Next.Js</p>
-                        </div>
-                        <div  className='flex flex-col justify-center items-center'>
-                            <Icon className='text-white' icon="simple-icons:uikit" width="35" height="35"></Icon>
-                            <p className='font-handwriting text-center'>UIKit</p>
-                        </div>
-                        <div  className='flex flex-col justify-center items-center'>
-                            <Icon className='text-white' icon="akar-icons:typescript-fill" width="35" height="35"></Icon>
-                            <p className='font-handwriting text-center'>Typescript</p>
-                        </div>
-                        <div  className='flex flex-col justify-center items-center'>
-                            <Icon className='text-white' icon="akar-icons:javascript-fill" width="35" height="35"></Icon>
-                            <p className='font-handwriting text-center'>Javascript</p>
-                        </div>
-                        <div  className='flex flex-col justify-center items-center'>
-                            <Icon className='text-white' icon="teenyicons:tailwind-solid" width="35" height="35"></Icon>
-                            <p className='font-handwriting text-center'>TailwindCSS</p>
-                        </div>
-                    </div>
-                </div>
-                
-                <div id="backend" className="border-solid border-2 border-white p-1 lg:p-3 rounded-xl flex flex-col gap-1">
-                    <p className="font-handwriting text-center">Backend and Data Management</p>
-                    <div className="w-full grid grid-cols-3 lg:h-full">
-                        <div  className='flex flex-col justify-center items-center'>
-                            <Icon className='text-white' icon="simple-icons:strapi" width="35" height="35"></Icon>
-                            <p className='font-handwriting text-center'>Strapi</p>
-                        </div>
-                        <div  className='flex flex-col justify-center items-center'>
-                            <Icon className='text-white' icon="lineicons:laravel" width="35" height="35"></Icon>
-                            <p className='font-handwriting text-center'>Laravel</p>
-                        </div>
-                        <div className='flex flex-col justify-center items-center'>
-                            <Icon className='text-white' icon="streamline-logos:firebase-logo-solid" width="35" height="35"></Icon>
-                            <p className='font-handwriting'>Firebase</p>
-                        </div>
-                        <div className='flex flex-col justify-center items-center'>
-                            <Icon className='text-white' icon="material-symbols:sql" width="35" height="35"></Icon>
-                            <p className='font-handwriting'>SQL</p>
-                        </div>
-                        <div className='flex flex-col justify-center items-center'>
-                            <Icon className='text-white' icon="devicon-plain:php" width="35" height="35"></Icon>
-                            <p className='font-handwriting'>PHP</p>
-                        </div>
-                        <div className='flex flex-col justify-center items-center'>
-                            <Icon className='text-white' icon="bxl:c-sharp" width="35" height="35"></Icon>
-                            <p className='font-handwriting'>C#</p>
-                        </div>
-                        <div className='flex flex-col justify-center items-center'>
-                            <Icon className='text-white' icon="codicon:python" width="35" height="35"></Icon>
-                            <p className='font-handwriting'>Python</p>
-                        </div>
-                        <div className='flex flex-col justify-center items-center'>
-                            <Icon className='text-white' icon="simple-icons:kotlin" width="35" height="30"></Icon>
-                            <p className='font-handwriting'>Kotlin</p>
-                        </div>
-                        <div className='flex flex-col justify-center items-center'>
-                            <Icon className='text-white' icon="ri:java-fill" width="35" height="35"></Icon>
-                            <p className='font-handwriting'>Java</p>
-                        </div>
-                    </div>
-                </div>
+import { Icon } from "@iconify/react";
 
+interface TechItem {
+  name: string;
+  icon?: string;
+  customIcon?: "antigravity" | "taiga";
+}
+
+interface TechGroup {
+  title: string;
+  items: TechItem[];
+}
+
+const TECH_GROUPS: TechGroup[] = [
+  {
+    title: "Frontend",
+    items: [
+      { name: "HTML", icon: "flowbite:html-solid" },
+      { name: "CSS", icon: "flowbite:css-solid" },
+      { name: "React.js", icon: "mdi:react" },
+      { name: "Vue.js", icon: "mdi:vuejs" },
+      { name: "Next.js", icon: "ri:nextjs-fill" },
+      { name: "Vite", icon: "simple-icons:vite" },
+      { name: "UIKit", icon: "simple-icons:uikit" },
+      { name: "Bootstrap", icon: "simple-icons:bootstrap" },
+      { name: "TailwindCSS", icon: "teenyicons:tailwind-solid" },
+      { name: "TypeScript", icon: "akar-icons:typescript-fill" },
+      { name: "JavaScript", icon: "akar-icons:javascript-fill" },
+      { name: "D3.js", icon: "simple-icons:d3dotjs" },
+      { name: "Google Maps", icon: "simple-icons:googlemaps" },
+    ],
+  },
+  {
+    title: "Backend & Data",
+    items: [
+      { name: "Strapi CMS", icon: "simple-icons:strapi" },
+      { name: "Laravel", icon: "lineicons:laravel" },
+      { name: "Firebase", icon: "streamline-logos:firebase-logo-solid" },
+      { name: "Supabase", icon: "simple-icons:supabase" },
+      { name: "SQL", icon: "material-symbols:sql" },
+      { name: "JSON", icon: "mdi:code-json" },
+      { name: "PHP", icon: "devicon-plain:php" },
+      { name: "C#", icon: "bxl:c-sharp" },
+      { name: "Python", icon: "codicon:python" },
+      { name: "Kotlin", icon: "simple-icons:kotlin" },
+      { name: "Java", icon: "ri:java-fill" },
+    ],
+  },
+  {
+    title: "Tools & Design",
+    items: [
+      { name: "GitHub", icon: "mdi:github" },
+      { name: "GitLab", icon: "mdi:gitlab" },
+      { name: "Figma", icon: "cib:figma" },
+      { name: "Canva", icon: "cib:canva" },
+      { name: "Miro", icon: "simple-icons:miro" },
+      { name: "Swagger", icon: "simple-icons:swagger" },
+      { name: "Taiga.io", customIcon: "taiga" },
+      { name: "VS Code", icon: "cib:visual-studio-code" },
+      { name: "Android Studio", icon: "simple-icons:androidstudio" },
+      { name: "Unity", icon: "bi:unity" },
+      { name: "MS Excel", icon: "mdi:microsoft-excel" },
+      { name: "MS PowerPoint", icon: "mdi:microsoft-powerpoint" },
+      { name: "Google Antigravity", customIcon: "antigravity" },
+      { name: "Claude Code", icon: "simple-icons:anthropic" },
+    ],
+  },
+];
+
+function CustomTechIcon({ type }: { type: "antigravity" | "taiga" }) {
+  if (type === "antigravity") {
+    return (
+      <svg
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className="shrink-0 transition-transform duration-200 group-hover:scale-110"
+        aria-hidden="true"
+      >
+        <path
+          d="M12 3L4 20L9.2 17.5L12 11.5L14.8 17.5L20 20L12 3Z"
+          fill="currentColor"
+        />
+      </svg>
+    );
+  }
+
+  return (
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className="shrink-0 transition-transform duration-200 group-hover:scale-110"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.8" />
+      <path
+        d="M8.5 15.5L15.5 8.5M12 5.5V18.5M5.5 12H18.5"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        opacity="0.7"
+      />
+    </svg>
+  );
+}
+
+export default function Tech() {
+  return (
+    <section
+      id="tech"
+      className="w-full py-24 md:py-32 px-6 md:px-10 bg-background border-t border-border"
+    >
+      <div className="mx-auto max-w-6xl">
+        <h2 className="font-handwriting text-4xl sm:text-5xl md:text-6xl text-foreground tracking-wide mb-14">
+          Tech Stacks
+        </h2>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-10">
+          {TECH_GROUPS.map((group) => (
+            <div key={group.title} className="border-t border-border pt-5">
+              <h3 className="font-handwriting text-2xl text-foreground mb-6">
+                {group.title}
+              </h3>
+
+              <ul className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-2 gap-y-4 gap-x-4">
+                {group.items.map((item) => (
+                  <li
+                    key={item.name}
+                    className="group flex items-center gap-3 text-muted-foreground hover:text-foreground transition-colors"
+                  >
+                    {item.customIcon ? (
+                      <CustomTechIcon type={item.customIcon} />
+                    ) : (
+                      <Icon
+                        icon={item.icon ?? ""}
+                        width={20}
+                        height={20}
+                        className="shrink-0 transition-transform duration-200 group-hover:scale-110"
+                      />
+                    )}
+                    <span className="font-handwriting text-lg leading-none">
+                      {item.name}
+                    </span>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <div className="w-full gap-1 flex flex-col lg:px-10">
-                <div id="tools" className="w-full border-solid border-2 border-white lg:p-3 p-1 rounded-xl">
-                    <p className="font-handwriting text-center">Design and Developer Tools</p>
-                    <div className="w-full grid grid-cols-3 lg:grid-cols-6 p-2">
-                        <div className='flex flex-col justify-center items-center'>
-                            <Icon className='text-white' icon="mdi:github" width="36" height="36"></Icon>
-                            <p className='font-handwriting text-center'>GitHub</p>
-                        </div>
-                        <div className='flex flex-col justify-center items-center'>
-                            <Icon className='text-white' icon="cib:figma" width="35" height="34"></Icon>
-                            <p className='font-handwriting text-center'>Figma</p>
-                        </div>
-                        <div className='flex flex-col justify-center items-center'>
-                            <Icon className='text-white' icon="cib:canva" width="35" height="35"></Icon>
-                            <p className='font-handwriting text-center'>Canva</p>
-                        </div>
-                        <div className='flex flex-col justify-center items-center'>
-                            <Icon className='text-white' icon="cib:visual-studio-code" width="35" height="35"></Icon>
-                            <p className='font-handwriting text-center'>VSC</p>
-                        </div>
-                        <div className='flex flex-col justify-center items-center'>
-                            <Icon className='text-white' icon="simple-icons:androidstudio" width="35" height="35"></Icon>
-                            <p className='font-handwriting text-center'>Android Studio</p>
-                        </div>
-                        <div className='flex flex-col justify-center items-center'>
-                            <Icon className='text-white' icon="bi:unity" width="35" height="35"></Icon>
-                            <p className='font-handwriting text-center'>Unity</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+          ))}
         </div>
-    </div>
+      </div>
+    </section>
+  );
 }

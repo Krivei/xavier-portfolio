@@ -1,50 +1,30 @@
 import type { Metadata } from "next";
-import {  Geist, Geist_Mono, Open_Sans, Style_Script, Shadows_Into_Light_Two, Sofia, Homemade_Apple } from "next/font/google";
+import { Geist, Geist_Mono, Shadows_Into_Light_Two } from "next/font/google";
 import "@/app/globals.css";
-
-const openSans = Open_Sans({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-open-sans',
-});
-
-const homemadeApple = Homemade_Apple({
-  variable: "--font-homemade-apple",
-  subsets: ["latin"],
-  weight: ["400"],
-});
+import CustomCursor from "./_components/CustomCursor";
 
 const shadowsIntoLight = Shadows_Into_Light_Two({
   variable: "--font-shadows-into-light-two",
   subsets: ["latin"],
   weight: ["400"],
-});
-
-const sofia = Sofia({
-  variable: "--font-sofia",
-  subsets: ["latin"],
-  weight: ["400"],
-});
-
-const styleScript = Style_Script({
-  variable: "--font-style-script",
-  subsets: ["latin"],
-  weight: ["400"],
+  display: "swap",
 });
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
+  display: "swap",
 });
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
   title: "Xavier Julian Theodosius",
-  description: "Portfolio of Xavier Julian Theodosius",
+  description: "Frontend Developer & UI/UX Designer",
 };
 
 export default function RootLayout({
@@ -53,10 +33,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-<html lang="en" className={`scroll-smooth ${geistSans.variable} ${geistMono.variable} ${styleScript.variable} ${shadowsIntoLight.variable } ${sofia.variable} ${homemadeApple.variable}`}>      
-  <body
-        className={openSans.className}
-      >
+    <html
+      lang="en"
+      className={`dark scroll-smooth ${geistSans.variable} ${geistMono.variable} ${shadowsIntoLight.variable}`}
+    >
+      <body className="bg-background text-foreground font-sans antialiased selection:bg-white selection:text-black">
+        <CustomCursor />
         {children}
       </body>
     </html>
