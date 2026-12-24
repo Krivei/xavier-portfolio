@@ -85,7 +85,7 @@ export default function LandingPage({ onExploreProjects }: LandingPageProps) {
           </div>
 
           <p className="animate-fade-up delay-300 hidden md:block mt-12 font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground/65">
-            Hold anywhere to invert theme
+            Click and hold to change reality
           </p>
         </div>
 
